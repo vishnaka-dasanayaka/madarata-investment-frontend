@@ -200,6 +200,10 @@ export class PaymentScheduleComponent {
     this.sharedService.openAdPaymentrModal();
   }
 
+  openEarlySettlementAdPaymentModal() {
+    this.sharedService.openEarlySettlementPaymentModal();
+  }
+
   onInvClick(id: number) {
     console.log(id);
 

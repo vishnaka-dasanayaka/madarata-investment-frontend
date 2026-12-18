@@ -79,6 +79,24 @@ export class SettingsService {
     );
   }
 
+  getCompanyDetails() {
+    const APIurl = this.BaseAPIurl + "org/get-company-details";
+
+    return this.http.get<any>(APIurl).pipe(
+      map((response) => response),
+      catchError(this.handleError),
+    );
+  }
+
+  updateCompanyDetails(companyDetails: object) {
+    const APIurl = this.BaseAPIurl + "org/update-company-details";
+
+    return this.http.post<any>(APIurl, { companyDetails }).pipe(
+      map((response) => response),
+      catchError(this.handleError),
+    );
+  }
+
   //
 
   createSupplier(obj: any) {

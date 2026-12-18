@@ -401,6 +401,16 @@ export class SharedService {
     return this.payment_data;
   }
 
+  private early_settlement_payment = new Subject<void>();
+
+  openEarlySettlementPaymentModal() {
+    this.early_settlement_payment.next();
+  }
+
+  getEarlySettlementPaymentClickEvent(): Observable<void> {
+    return this.early_settlement_payment.asObservable();
+  }
+
   // openEditClientModal() {
   //   this.edit_supplier.next();
   // }

@@ -1,0 +1,193 @@
+<section>
+  <h6 class="text-xs mb-2">
+    <a
+      [routerLink]="['/settings/settings-menu']"
+      class="text-blue-500 cursor-pointer"
+      >Settings</a
+    >
+    &gt; Organization Profile
+  </h6>
+
+  <div class="flex items-end justify-between">
+    <div>
+      <h1 class="text-xl font-semibold">Organization Profile</h1>
+      <h5 class="text-xs font-thin">
+        Manage company registration, contact, and address details shared
+        across your organization
+      </h5>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="card mt-5">
+    <p-skeleton height="3rem" styleClass="mb-3" />
+    <p-skeleton height="3rem" styleClass="mb-3" />
+    <p-skeleton height="8rem" />
+  </div>
+
+  <div *ngIf="!isLoading && loadFailed" class="mt-5 p-6 bg-white rounded-lg shadow-md">
+    <p class="mb-4 text-sm text-red-700" role="alert">{{ statusMessage }}</p>
+    <button type="button" class="btn-lg btn-success" (click)="loadCompanyDetails()">
+      Retry
+    </button>
+  </div>
+
+  <div
+    *ngIf="!isLoading && !loadFailed"
+    class="w-full mx-auto p-6 bg-white mt-5 rounded-lg shadow-md"
+  >
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-lg font-semibold">Basic Information</h2>
+      <button
+        *ngIf="!isEditing"
+        type="button"
+        class="btn-lg btn-success"
+        (click)="startEditing()"
+      >
+        <i class="fa-solid fa-pen-to-square mr-2"></i>Edit
+      </button>
+    </div>
+
+    <p
+      *ngIf="statusMessage"
+      class="mb-4 text-sm"
+      [ngClass]="{
+        'text-green-700': statusType === 'success',
+        'text-red-700': statusType === 'error',
+      }"
+      role="status"
+    >
+      {{ statusMessage }}
+    </p>
+
+    <form #companyForm="ngForm" (ngSubmit)="saveCompanyDetails()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label for="companyName" class="block text-sm text-gray-500"
+            >Company Name <span class="text-red-600">*</span></label
+          >
+          <input
+            id="companyName"
+            name="companyName"
+            type="text"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.companyName"
+            [disabled]="!isEditing"
+            required
+            maxlength="150"
+          />
+        </div>
+
+        <div>
+          <label for="registrationNumber" class="block text-sm text-gray-500"
+            >Registration Number</label
+          >
+          <input
+            id="registrationNumber"
+            name="registrationNumber"
+            type="text"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.registrationNumber"
+            [disabled]="!isEditing"
+            maxlength="100"
+          />
+        </div>
+
+        <div>
+          <label for="taxNumber" class="block text-sm text-gray-500"
+            >Tax Number</label
+          >
+          <input
+            id="taxNumber"
+            name="taxNumber"
+            type="text"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.taxNumber"
+            [disabled]="!isEditing"
+            maxlength="100"
+          />
+        </div>
+
+        <div>
+          <label for="phone" class="block text-sm text-gray-500">Phone</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.phone"
+            [disabled]="!isEditing"
+            maxlength="50"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm text-gray-500">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.email"
+            [disabled]="!isEditing"
+            maxlength="150"
+          />
+        </div>
+
+        <div>
+          <label for="website" class="block text-sm text-gray-500"
+            >Website</label
+          >
+          <input
+            id="website"
+            name="website"
+            type="url"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.website"
+            [disabled]="!isEditing"
+            maxlength="200"
+          />
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="address" class="block text-sm text-gray-500"
+            >Company Address</label
+          >
+          <textarea
+            id="address"
+            name="address"
+            rows="3"
+            class="w-full mt-2 border-gray-200 px-3 py-2 border rounded-lg disabled:bg-gray-50"
+            [ngClass]="{ 'select-none pointer-events-none': !isEditing }"
+            [(ngModel)]="companyDetails.address"
+            [disabled]="!isEditing"
+            maxlength="500"
+          ></textarea>
+        </div>
+      </div>
+
+      <div *ngIf="isEditing" class="flex justify-start gap-3 mt-6">
+        <button
+          type="submit"
+          class="btn-lg btn-success"
+          [disabled]="companyForm.invalid || isSaving"
+        >
+          {{ isSaving ? "Saving..." : "Save" }}
+        </button>
+        <button
+          type="button"
+          class="btn-lg btn-secondary"
+          [disabled]="isSaving"
+          (click)="cancelEditing()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

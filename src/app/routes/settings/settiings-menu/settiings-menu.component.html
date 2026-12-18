@@ -32,9 +32,9 @@
           <i class="fa-solid fa-address-card"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">My Profile</h3>
+          <h3 class="text-gray-900 font-medium">My Account</h3>
           <p class="text-sm text-gray-500">
-            View plans, invoices, and payments
+            View your profile details and manage your password
           </p>
         </div>
       </a>
@@ -50,8 +50,10 @@
           <i class="fa-solid fa-truck-field"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">Supplier Summary</h3>
-          <p class="text-sm text-gray-500">Manage your suppliers here</p>
+          <h3 class="text-gray-900 font-medium">Supplier Management</h3>
+          <p class="text-sm text-gray-500">
+            Review and maintain supplier records
+          </p>
         </div>
       </a> -->
 
@@ -66,8 +68,10 @@
           <i class="fa-solid fa-glasses"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">Stock Settings</h3>
-          <p class="text-sm text-gray-500">Manage your stocks here</p>
+          <h3 class="text-gray-900 font-medium">Inventory Settings</h3>
+          <p class="text-sm text-gray-500">
+            Configure stock and inventory options
+          </p>
         </div>
       </a> -->
 
@@ -82,9 +86,9 @@
           <i class="fa-solid fa-users-gear"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">User Settings</h3>
+          <h3 class="text-gray-900 font-medium">User &amp; Access Management</h3>
           <p class="text-sm text-gray-500">
-            Manage users and their permissions
+            Manage user accounts, roles, and permissions
           </p>
         </div>
       </a>
@@ -99,8 +103,10 @@
           <i class="fa-solid fa-truck-monster"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">Vehicle Settings</h3>
-          <p class="text-sm text-gray-500">Manage vehicle makes and models</p>
+          <h3 class="text-gray-900 font-medium">Vehicle Catalog</h3>
+          <p class="text-sm text-gray-500">
+            Maintain vehicle makes and models
+          </p>
         </div>
       </a>
 
@@ -115,8 +121,10 @@
           <i class="fa-solid fa-store"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">Branches</h3>
-          <p class="text-sm text-gray-500">View and Manage your Branches</p>
+          <h3 class="text-gray-900 font-medium">Branch Management</h3>
+          <p class="text-sm text-gray-500">
+            View and manage your organization's branches
+          </p>
         </div>
       </a>
 
@@ -130,9 +138,26 @@
           <i class="fa-solid fa-gears"></i>
         </div>
         <div>
-          <h3 class="text-gray-900 font-medium">Loan Settings</h3>
+          <h3 class="text-gray-900 font-medium">Loan Configuration</h3>
           <p class="text-sm text-gray-500">
-            View and Manage High level settings
+            Configure loan rules and system-wide loan settings
+          </p>
+        </div>
+      </a>
+
+      <a
+        [routerLink]="['/settings/company-details']"
+        class="flex items-start p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition"
+      >
+        <div
+          class="w-10 h-10 rounded-md bg-indigo-100 flex items-center justify-center text-indigo-600 mr-4"
+        >
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <div>
+          <h3 class="text-gray-900 font-medium">Organization Profile</h3>
+          <p class="text-sm text-gray-500">
+            Maintain company registration, contact, and address details
           </p>
         </div>
       </a>

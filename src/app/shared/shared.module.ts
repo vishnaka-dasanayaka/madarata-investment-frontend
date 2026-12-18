@@ -58,6 +58,7 @@ import { AddVehicleModalComponent } from "./modals/add-vehicle-modal/add-vehicle
 import { AddLoanFileModalComponent } from "./modals/add-loan-file-modal/add-loan-file-modal.component";
 import { AddExpenseModalComponent } from "./modals/add-expense-modal/add-expense-modal.component";
 import { PrintInvoiceComponent } from "./modals/print-invoice/print-invoice.component";
+import { EarlySettlementComponent } from "./modals/early-settlement/early-settlement.component";
 
 @NgModule({
   imports: [
@@ -99,6 +100,7 @@ import { PrintInvoiceComponent } from "./modals/print-invoice/print-invoice.comp
     AddOrderComponent,
     AddInoviceItemComponent,
     AddPaymentComponent,
+    EarlySettlementComponent,
     AddInoviceComponent,
     EditPatientComponent,
     EditOrderComponent,
@@ -154,6 +156,7 @@ import { PrintInvoiceComponent } from "./modals/print-invoice/print-invoice.comp
     AddOrderComponent,
     AddInoviceItemComponent,
     AddPaymentComponent,
+    EarlySettlementComponent,
     AddInoviceComponent,
     EditPatientComponent,
     EditOrderComponent,
