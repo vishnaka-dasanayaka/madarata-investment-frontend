@@ -1,0 +1,271 @@
+<div
+  *ngIf="showModal"
+  class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+>
+  <div
+    class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl mx-auto flex flex-col max-h-[90vh] overflow-hidden"
+  >
+    <div
+      class="flex justify-between items-center px-6 py-4 border-b border-gray-100 bg-slate-50"
+    >
+      <div>
+        <h4 class="text-xl font-bold text-gray-800">Early Settlement</h4>
+        <p class="text-xs text-gray-500 mt-0.5">
+          Settle remaining installments with a discount on future interest.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="text-gray-400 hover:text-red-500 hover:bg-red-50 p-2 rounded-full transition-colors"
+        (click)="closeModal()"
+        aria-label="Close early settlement"
+        [disabled]="isSubmitting"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-6 py-6 overflow-y-auto">
+      <form [formGroup]="valForm" (ngSubmit)="submitForm()" class="space-y-5">
+        <div
+          *ngIf="schedule.length > 0"
+          class="border border-gray-200 rounded-xl overflow-hidden"
+        >
+          <div class="max-h-64 overflow-y-auto">
+            <table class="w-full text-left border-collapse">
+              <thead
+                class="sticky top-0 bg-slate-50 text-xs font-semibold text-gray-600 uppercase"
+              >
+                <tr>
+                  <th class="p-3">Payment date</th>
+                  <th class="p-3 text-right">Installment due</th>
+                  <th class="p-3 text-right">Future interest</th>
+                  <th class="p-3 text-right">Fine due</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                <tr *ngFor="let item of schedule">
+                  <td class="p-3">
+                    {{ item.payment_date | date: "yyyy-MM-dd" }}
+                  </td>
+                  <td class="p-3 text-right font-mono">
+                    {{
+                      item.installment - item.installment_paid | number: "1.2-2"
+                    }}
+                  </td>
+                  <td class="p-3 text-right font-mono">
+                    {{
+                      isFuturePayment(item.payment_date) &&
+                      item.installment - item.installment_paid > 0
+                        ? (item.interest | number: "1.2-2")
+                        : "-"
+                    }}
+                  </td>
+                  <td class="p-3 text-right font-mono text-red-600">
+                    {{
+                      item.fine - item.fine_paid > 0
+                        ? (item.fine - item.fine_paid | number: "1.2-2")
+                        : "-"
+                    }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div
+          *ngIf="expenses.length > 0"
+          class="border border-gray-200 rounded-xl overflow-hidden"
+        >
+          <div class="px-4 py-3 bg-slate-50 text-sm font-semibold text-gray-700">
+            Payable other expenses (included)
+          </div>
+          <div class="divide-y divide-gray-100">
+            <div
+              *ngFor="let expense of expenses"
+              class="flex justify-between gap-4 px-4 py-3 text-sm"
+            >
+              <span>{{ expense.description }}</span>
+              <span class="font-mono font-medium">
+                {{ expense.amount | number: "1.2-2" }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="text-sm text-gray-500">
+          Loading settlement details...
+        </div>
+        <div
+          *ngIf="
+            !isLoading && valForm.get('installment_due')?.value <= 0
+          "
+          class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800"
+        >
+          No outstanding installments are available for settlement.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label
+              for="discount_percentage"
+              class="block text-sm font-semibold mb-1.5 text-gray-700"
+            >
+              Future interest discount (%)
+            </label>
+            <input
+              id="discount_percentage"
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+              formControlName="discount_percentage"
+              class="w-full px-3 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm"
+              placeholder="0.00"
+            />
+            <div class="mt-1 min-h-4 text-xs text-red-500">
+              <span
+                *ngIf="
+                  valForm.controls['discount_percentage'].touched &&
+                  valForm.controls['discount_percentage'].hasError('required')
+                "
+              >
+                Enter a discount percentage.
+              </span>
+              <span
+                *ngIf="
+                  valForm.controls['discount_percentage'].hasError('min') ||
+                  valForm.controls['discount_percentage'].hasError('max')
+                "
+              >
+                The discount must be between 0 and 100%.
+              </span>
+              <span
+                *ngIf="
+                  valForm.controls['discount_percentage'].hasError(
+                    'invalidDecimalFormat'
+                  )
+                "
+              >
+                Enter up to two decimal places.
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="note"
+              class="block text-sm font-semibold mb-1.5 text-gray-700"
+              >Notes</label
+            >
+            <textarea
+              id="note"
+              rows="2"
+              formControlName="note"
+              class="w-full px-3 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-sm"
+              placeholder="Add settlement details..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-slate-50 p-4">
+            <span class="text-xs text-gray-500">Remaining installments</span>
+            <input
+              type="number"
+              formControlName="installment_due"
+              class="w-full bg-transparent font-mono font-semibold text-gray-800 outline-none"
+            />
+          </div>
+          <div class="rounded-xl bg-red-50 p-4">
+            <span class="text-xs text-red-700">Outstanding fines</span>
+            <input
+              type="number"
+              formControlName="fine_due"
+              class="w-full bg-transparent font-mono font-semibold text-red-700 outline-none"
+            />
+          </div>
+          <div class="rounded-xl bg-slate-50 p-4">
+            <span class="text-xs text-gray-500">Other expenses</span>
+            <input
+              type="number"
+              formControlName="expenses_due"
+              class="w-full bg-transparent font-mono font-semibold text-gray-800 outline-none"
+            />
+          </div>
+          <div class="rounded-xl bg-slate-50 p-4">
+            <span class="text-xs text-gray-500">Future interest</span>
+            <input
+              type="number"
+              formControlName="future_interest"
+              class="w-full bg-transparent font-mono font-semibold text-gray-800 outline-none"
+            />
+          </div>
+          <div class="rounded-xl bg-orange-50 p-4">
+            <span class="text-xs text-orange-700">Interest discount</span>
+            <input
+              type="number"
+              formControlName="discount_amount"
+              class="w-full bg-transparent font-mono font-semibold text-orange-700 outline-none"
+            />
+          </div>
+          <div class="rounded-xl border border-green-200 bg-green-50 p-4">
+            <span class="text-xs text-green-700">Settlement amount (LKR)</span>
+            <input
+              type="number"
+              formControlName="settlement_amount"
+              class="w-full bg-transparent font-mono text-lg font-bold text-green-800 outline-none"
+            />
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-500">
+          The settlement includes outstanding fines and payable other expenses.
+        </p>
+
+        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+          <button
+            type="button"
+            class="px-5 py-2.5 border rounded-xl text-gray-700 border-gray-300 bg-white hover:bg-gray-50 font-medium text-sm"
+            (click)="closeModal()"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 rounded-xl text-white font-medium text-sm"
+            [ngClass]="
+              valForm.valid && !isLoading && schedule.length > 0
+                ? 'bg-green-600 hover:bg-green-700'
+                : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+            "
+            [disabled]="
+              valForm.invalid ||
+              isLoading ||
+              isSubmitting ||
+              schedule.length === 0 ||
+              valForm.get('settlement_amount')?.value <= 0
+            "
+          >
+            Confirm Early Settlement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

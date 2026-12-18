@@ -411,6 +411,14 @@
         </p-tabpanel>
         <p-tabpanel value="2">
           <div class="flex items-end justify-end">
+            <button
+              (click)="openEarlySettlementAdPaymentModal()"
+              class="add_btn mr-1"
+              style="background-color: green !important"
+            >
+              Early Settlement
+            </button>
+
             <button (click)="openAdPaymentModal()" class="add_btn">
               <i class="fa-solid fa-plus mr-2"></i>Add Payment
             </button>
@@ -718,5 +726,10 @@
 
 <app-add-payment [loan_id]="id" (parentFun)="getAllPayments(event1)">
 </app-add-payment>
+
+<app-early-settlement
+  [loan_id]="id"
+  (parentFun)="getAllPayments(event1)"
+></app-early-settlement>
 
 <app-print-invoice></app-print-invoice>

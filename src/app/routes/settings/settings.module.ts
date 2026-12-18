@@ -14,6 +14,7 @@ import { BranchDetailsComponent } from "./branch-details/branch-details.componen
 import { ProfileComponent } from "./profile/profile.component";
 import { VehicleSettingsComponent } from "./vehicle-settings/vehicle-settings.component";
 import { SystemSettingsComponent } from "./system-settings/system-settings.component";
+import { CompanyDetailsComponent } from "./company-details/company-details.component";
 
 const routes: Routes = [
   // Client paths
@@ -58,6 +59,10 @@ const routes: Routes = [
     path: "system-settings",
     component: SystemSettingsComponent,
   },
+  {
+    path: "company-details",
+    component: CompanyDetailsComponent,
+  },
 ];
 
 @NgModule({
@@ -73,6 +78,7 @@ const routes: Routes = [
     ProfileComponent,
     VehicleSettingsComponent,
     SystemSettingsComponent,
+    CompanyDetailsComponent,
   ],
   imports: [CommonModule, RouterModule.forChild(routes), SharedModule],
   exports: [RouterModule],
